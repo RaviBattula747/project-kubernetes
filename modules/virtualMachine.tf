@@ -1,0 +1,37 @@
+
+resource "azurerm_network_interface" "vm-nic" {
+  name                = "${virtualMachineName}-nic"
+  location            = "south India"
+  resource_group_name = var.resourceGroupName
+
+  ip_configuration {
+    name                          = "${virtualMachineName}-ipconfig"
+    subnet_id                     = azurerm_subnet.snet.id
+    private_ip_address_allocation = "Static"
+    private_ip_address            = var.ipaddress
+  }
+}
+
+resource "azurerm_windows_virtual_machine" "example" {
+  name                = var.virtualMachineName
+  resource_group_name = var.resourceGroupName
+  location            = "south Inida"
+  size                = var.size #"Standard_D4s_v2"
+  admin_username      = "adminuser"
+  admin_password      = "EsterRani@0301"
+  network_interface_ids = [
+    azurerm_network_interface.vm-nic.id,
+  ]
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "Standard_LRS"
+  }
+
+  source_image_reference {
+    publisher = "MicrosoftWindowsServer"
+    offer     = "WindowsServer"
+    sku       = "2016-Datacenter"
+    version   = "latest"
+  }
+}
