@@ -24,6 +24,7 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
+            backendServiceArm: 'devops'
             backendAzureRmResourceGroupName: 'rg-dev-stg-state-01'
             backendAzureRmStorageAccountName: 'sgdevstate01'
             backendAzureRmContainerName: 'states'
