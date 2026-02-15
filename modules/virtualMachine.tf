@@ -1,3 +1,9 @@
+resource "azurerm_public_ip" "pip" {
+  name                = "${var.parameters.virtualMachineName}-pip"
+  resource_group_name = var.parameters.resourceGroupName
+  location            = "south India"
+  allocation_method   = "Static"
+}
 
 resource "azurerm_network_interface" "vm-nic" {
   name                = "${var.parameters.virtualMachineName}-nic"
@@ -9,6 +15,7 @@ resource "azurerm_network_interface" "vm-nic" {
     subnet_id                     = azurerm_subnet.snet.id
     private_ip_address_allocation = "Static"
     private_ip_address            = var.parameters.ipaddress
+    public_ip_address_id          = azurerm_public_ip.pip.id
   }
 }
 
