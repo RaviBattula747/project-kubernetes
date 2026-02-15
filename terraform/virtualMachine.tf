@@ -22,10 +22,9 @@ resource "azurerm_virtual_machine_extension" "kubernetesInstallation" {
   type                 = "CustomScriptExtension"
   type_handler_version = "1.10"
 
+
   settings = jsonencode({
-    commandToExecute = "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\
-      winget install curl.curl --silent --accept-source-agreements --accept-package-agreements; \
-      curl.exe -LO 'https://dl.k8s.io/release/v1.35.0/bin/windows/amd64/kubectl.exe' \
-    \""
+    commandToExecute = "powershell -NoProfile -ExecutionPolicy Bypass -Command \"winget install curl.curl --silent --accept-source-agreements --accept-package-agreements; curl.exe -LO 'https://dl.k8s.io/release/v1.35.0/bin/windows/amd64/kubectl.exe'\""
   })
+
 }
