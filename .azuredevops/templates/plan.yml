@@ -26,3 +26,4 @@ jobs:
             backendAzureRmStorageAccountName: $(storageAcntName)
             backendAzureRmContainerName: $(containerName)
             backendAzureRmKey: $(stateFile)
+            workingDirectory: $(workingDirectory) # $(System.DefaultWorkingDirectory)/terraform/
