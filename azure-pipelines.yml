@@ -8,21 +8,20 @@ trigger:
 
 pool:
   vmImage: ubuntu-latest
-
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
-- task: TerraformInstaller@1
-  inputs:
-    terraformVersion: 'latest'
-- task: TerraformTask@5
-  inputs:
-    provider: 'azurerm'
-    command: 'init'
-    backendAzureRmResourceGroupName: 'rg-dev-stg-state-01'
-    backendAzureRmStorageAccountName: 'sgdevstate01'
-    backendAzureRmContainerName: 'states'
-    backendAzureRmKey: 'states/terraformravi.tfstate'
+stages:
+  - stage: initialization_of_Terraform
+    displayName : Initialization
+    jobs:
+    - job: installer
+      steps:
+        - task: TerraformInstaller@1
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            backendAzureRmResourceGroupName: 'rg-dev-stg-state-01'
+            backendAzureRmStorageAccountName: 'sgdevstate01'
+            backendAzureRmContainerName: 'states'
+            backendAzureRmKey: 'states/terraformravi.tfstate'
