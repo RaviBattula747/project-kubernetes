@@ -9,6 +9,14 @@ trigger: none
 pool:
   vmImage: windows-latest
 
+variables:
+  serviceConnection: devops
+  storageRG:  rg-dev-stg-state-01
+  storageAcntName: sgdevstate01
+  containerName:  states
+  stateFile: states/terraformravi.tfstate
+
+
 stages:
   - stage: initialization_of_Terraform
     displayName : Initialization
@@ -24,14 +32,26 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
-            backendServiceArm: 'devops'
-            backendAzureRmResourceGroupName: 'rg-dev-stg-state-01'
-            backendAzureRmStorageAccountName: 'sgdevstate01'
-            backendAzureRmContainerName: 'states'
-            backendAzureRmKey: 'states/terraformravi.tfstate'
+            backendServiceArm: ${serviceConnection}
+            backendAzureRmResourceGroupName: ${storageRG}
+            backendAzureRmStorageAccountName: ${storageAcntName}
+            backendAzureRmContainerName: ${containerName}
+            backendAzureRmKey: ${stateFile}
         - task: TerraformTask@5
           displayName: plan
           inputs:
             provider: 'azurerm'
             command: 'plan'
-            environmentServiceNameAzureRM: 'devops'
+            environmentServiceNameAzureRM: ${serviceConnection}
+  - stage:
+    displayName: Apply
+    dependsOn: Initialization
+    jobs:
+      - job: apply
+        steps:
+        - task: TerraformTask@5
+          displayName: apply
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            environmentServiceNameAzureRM: ${serviceConnection}
