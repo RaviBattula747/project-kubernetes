@@ -6,5 +6,6 @@ variable "parameters" {
     virtualMachineName = string
     size = string
     ipaddress = string
-    resourceGroupName = string )}
+    resourceGroupName = string 
+    )}
 }
