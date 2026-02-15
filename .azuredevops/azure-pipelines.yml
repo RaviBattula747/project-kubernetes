@@ -24,7 +24,7 @@ variables:
 
 stages:
   - stage: initialization_of_Terraform
-    displayName : Initialization
+    displayName : Plan
     jobs:
         - template: "/.azuredevops/templates/plan.yml"
   - stage:
