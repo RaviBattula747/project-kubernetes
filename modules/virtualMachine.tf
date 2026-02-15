@@ -19,6 +19,10 @@ resource "azurerm_network_interface" "vm-nic" {
   }
 }
 
+output "id" {
+  value = azurerm_windows_virtual_machine.example.id
+}
+
 resource "azurerm_windows_virtual_machine" "example" {
   name                = var.parameters.virtualMachineName
   resource_group_name = var.parameters.resourceGroupName
