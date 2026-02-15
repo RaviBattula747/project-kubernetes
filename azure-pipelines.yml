@@ -43,6 +43,11 @@ stages:
             provider: 'azurerm'
             command: 'plan'
             environmentServiceNameAzureRM: $(serviceConnection)
+                       # backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
   - stage:
     displayName: Apply
     dependsOn: initialization_of_Terraform
@@ -69,3 +74,8 @@ stages:
             provider: 'azurerm'
             command: 'apply'
             environmentServiceNameAzureRM: $(serviceConnection)
+            #backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
