@@ -14,3 +14,16 @@ parameters = {
     resourceGroupName = "rg-dev-prj-01"
 }
 }
+
+resource "azurerm_virtual_machine_extension" "kubernetesInstallation" {
+  name                 = "kubectl-extension"
+  virtual_machine_id   = module.vm1
+  publisher            = "Microsoft.Compute"
+  type                 = "CustomScriptExtension"
+  type_handler_version = "1.10"
+
+  settings = jsonencode({
+    commandToExecute = "powershell -NoProfile -ExecutionPolicy Bypass -Command \"curl.exe -LO 'https://dl.k8s.io/release/v1.35.0/bin/windows/amd64/kubectl.exe'\""
+  })
+
+}
