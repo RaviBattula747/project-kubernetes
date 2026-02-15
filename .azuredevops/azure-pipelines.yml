@@ -4,7 +4,9 @@
 # https://aka.ms/yaml
 
 trigger: 
+batch: true
 - master
+
 
 pool:
   vmImage: windows-latest
