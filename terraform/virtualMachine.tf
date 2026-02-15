@@ -17,7 +17,7 @@ parameters = {
 
 resource "azurerm_virtual_machine_extension" "kubernetesInstallation" {
   name                 = "kubectl-extension"
-  virtual_machine_id   = module.vm1
+  virtual_machine_id   = module.vm1.id
   publisher            = "Microsoft.Compute"
   type                 = "CustomScriptExtension"
   type_handler_version = "1.10"
