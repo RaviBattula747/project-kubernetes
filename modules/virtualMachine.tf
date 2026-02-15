@@ -15,7 +15,7 @@ resource "azurerm_network_interface" "vm-nic" {
 resource "azurerm_windows_virtual_machine" "example" {
   name                = var.parameters.virtualMachineName
   resource_group_name = var.parameters.resourceGroupName
-  location            = "south Inida"
+  location            = "south India"
   size                = var.parameters.size #"Standard_D4s_v2"
   admin_username      = "adminuser"
   admin_password      = "EsterRani@0301"
