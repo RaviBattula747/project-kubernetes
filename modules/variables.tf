@@ -1,5 +1,5 @@
 variable "parameters" {
-    type = object {(
+    type = object({
     vnetName = string
     subnetName = string
     cidr = list(string)
@@ -7,5 +7,5 @@ variable "parameters" {
     size = string
     ipaddress = string
     resourceGroupName = string 
-    )}
+    })
 }
