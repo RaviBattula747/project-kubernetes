@@ -2,8 +2,9 @@ module "vm1" {
     source = "../modules/"
     parameters = local.parameters
 }
-locals = {
-"parameters" = {
+
+locals {
+parameters = {
     vnetName = "ravi-vnet"
     subnetName = "ravi-subnet"
     cidr = ["10.10.10.0/24"]
