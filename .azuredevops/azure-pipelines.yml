@@ -19,6 +19,7 @@ variables:
   storageAcntName: sgdevstate01
   containerName:  states
   stateFile: states/terraformravi.tfstate
+  workingDirectory: $(System.DefaultWorkingDirectory)/terraform/
 
 
 stages:
