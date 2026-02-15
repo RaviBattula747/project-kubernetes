@@ -15,6 +15,7 @@ jobs:
             backendAzureRmStorageAccountName: $(storageAcntName)
             backendAzureRmContainerName: $(containerName)
             backendAzureRmKey: $(stateFile)
+            workingDirectory: $(workingDirectory)
         - task: TerraformTask@5
           displayName: plan
           inputs:
