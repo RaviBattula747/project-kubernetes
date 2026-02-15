@@ -32,17 +32,17 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'init'
-            backendServiceArm: ${serviceConnection}
-            backendAzureRmResourceGroupName: ${storageRG}
-            backendAzureRmStorageAccountName: ${storageAcntName}
-            backendAzureRmContainerName: ${containerName}
-            backendAzureRmKey: ${stateFile}
+            backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
         - task: TerraformTask@5
           displayName: plan
           inputs:
             provider: 'azurerm'
             command: 'plan'
-            environmentServiceNameAzureRM: ${serviceConnection}
+            environmentServiceNameAzureRM: $(serviceConnection)
   - stage:
     displayName: Apply
     dependsOn: initialization_of_Terraform
@@ -54,4 +54,4 @@ stages:
           inputs:
             provider: 'azurerm'
             command: 'apply'
-            environmentServiceNameAzureRM: ${serviceConnection}
+            environmentServiceNameAzureRM: $(serviceConnection)
