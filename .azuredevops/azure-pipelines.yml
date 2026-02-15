@@ -22,6 +22,11 @@ stages:
     displayName : Initialization
     jobs:
         - template: "/.azuredevops/templates/plan.yml"
+  - stage:
+    displayName: Apply
+    dependsOn: initialization_of_Terraform
+    jobs:
+        - template: "/.azuredevops/templates/apply.yml"
 #     - job: installer
 #       steps:
 #         - task: TerraformInstaller@1
