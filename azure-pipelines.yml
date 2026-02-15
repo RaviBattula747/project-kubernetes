@@ -50,6 +50,16 @@ stages:
       - job: apply
         steps:
         - task: TerraformTask@5
+          displayName: init
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
+        - task: TerraformTask@5
           displayName: apply
           inputs:
             provider: 'azurerm'
