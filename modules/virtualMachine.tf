@@ -1,11 +1,11 @@
 
 resource "azurerm_network_interface" "vm-nic" {
-  name                = "${virtualMachineName}-nic"
+  name                = "${var.parameters.virtualMachineName}-nic"
   location            = "south India"
   resource_group_name = var.parameters.resourceGroupName
 
   ip_configuration {
-    name                          = "${virtualMachineName}-ipconfig"
+    name                          = "${var.parameters.virtualMachineName}-ipconfig"
     subnet_id                     = azurerm_subnet.snet.id
     private_ip_address_allocation = "Static"
     private_ip_address            = var.parameters.ipaddress
