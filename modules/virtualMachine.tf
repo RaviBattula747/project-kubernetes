@@ -2,21 +2,21 @@
 resource "azurerm_network_interface" "vm-nic" {
   name                = "${virtualMachineName}-nic"
   location            = "south India"
-  resource_group_name = var.resourceGroupName
+  resource_group_name = var.parameters.resourceGroupName
 
   ip_configuration {
     name                          = "${virtualMachineName}-ipconfig"
     subnet_id                     = azurerm_subnet.snet.id
     private_ip_address_allocation = "Static"
-    private_ip_address            = var.ipaddress
+    private_ip_address            = var.parameters.ipaddress
   }
 }
 
 resource "azurerm_windows_virtual_machine" "example" {
-  name                = var.virtualMachineName
-  resource_group_name = var.resourceGroupName
+  name                = var.parameters.virtualMachineName
+  resource_group_name = var.parameters.resourceGroupName
   location            = "south Inida"
-  size                = var.size #"Standard_D4s_v2"
+  size                = var.parameters.size #"Standard_D4s_v2"
   admin_username      = "adminuser"
   admin_password      = "EsterRani@0301"
   network_interface_ids = [
