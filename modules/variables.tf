@@ -1,7 +1,7 @@
 variable "parameters" {
     vnetName = string
     subnetName = string
-    cidr = string
+    cidr = list(string)
     virtualMachineName = string
     size = string
     ipaddress = string
