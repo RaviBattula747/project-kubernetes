@@ -25,7 +25,7 @@ stages:
         - template: "/.azuredevops/templates/plan.yml"
   - stage:
     displayName: Apply
-    dependsOn: initialization_of_Terraform
+    trigger: manual
     jobs:
         - template: "/.azuredevops/templates/apply.yml"
 #     - job: installer
