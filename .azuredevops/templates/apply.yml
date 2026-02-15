@@ -1,3 +1,4 @@
+jobs:
       - job: apply
         steps:
         - task: TerraformInstaller@1
