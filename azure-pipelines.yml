@@ -14,7 +14,7 @@ variables:
   storageRG:  rg-dev-stg-state-01
   storageAcntName: sgdevstate01
   containerName:  states
-  stateFile: states/terraformravi.tfstate
+  stateFile: terraformravi.tfstate
 
 
 stages:
