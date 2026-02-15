@@ -16,9 +16,11 @@ stages:
     - job: installer
       steps:
         - task: TerraformInstaller@1
+          displayName: installer
           inputs:
             terraformVersion: 'latest'
         - task: TerraformTask@5
+          displayName: init
           inputs:
             provider: 'azurerm'
             command: 'init'
@@ -26,3 +28,9 @@ stages:
             backendAzureRmStorageAccountName: 'sgdevstate01'
             backendAzureRmContainerName: 'states'
             backendAzureRmKey: 'states/terraformravi.tfstate'
+        - task: TerraformTask@5
+          displayName: plan
+          inputs:
+            provider: 'azurerm'
+            command: 'plan'
+            environmentServiceNameAzureRM: 'devops'
