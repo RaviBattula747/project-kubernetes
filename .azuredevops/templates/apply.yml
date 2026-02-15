@@ -1,0 +1,27 @@
+      - job: apply
+        steps:
+        - task: TerraformInstaller@1
+          displayName: installer
+          inputs:
+            terraformVersion: 'latest'
+        - task: TerraformTask@5
+          displayName: init
+          inputs:
+            provider: 'azurerm'
+            command: 'init'
+            backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
+        - task: TerraformTask@5
+          displayName: apply
+          inputs:
+            provider: 'azurerm'
+            command: 'apply'
+            environmentServiceNameAzureRM: $(serviceConnection)
+            backendServiceArm: $(serviceConnection)
+            backendAzureRmResourceGroupName: $(storageRG)
+            backendAzureRmStorageAccountName: $(storageAcntName)
+            backendAzureRmContainerName: $(containerName)
+            backendAzureRmKey: $(stateFile)
