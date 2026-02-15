@@ -45,7 +45,7 @@ stages:
             environmentServiceNameAzureRM: ${serviceConnection}
   - stage:
     displayName: Apply
-    dependsOn: Initialization
+    dependsOn: initialization_of_Terraform
     jobs:
       - job: apply
         steps:
