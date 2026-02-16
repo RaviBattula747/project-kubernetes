@@ -5,6 +5,29 @@ resource "azurerm_public_ip" "pip" {
   allocation_method   = "Static"
 }
 
+resource "azurerm_network_security_group" "dev-nsg" {
+  name                = "${var.parameters.virtualMachineName}-nsg"
+  location            = "south India"
+  resource_group_name = var.parameters.resourceGroupName
+
+  security_rule {
+    name                       = "SSH"
+    priority                   = 1001
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "22"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
+}
+
+resource "azurerm_network_interface_security_group_association" "dev-nsg-association" {
+  network_interface_id      = azurerm_network_interface.-nic.id
+  network_security_group_id = azurerm_network_security_group.dev-nsg.id
+}
+
 resource "azurerm_network_interface" "vm-nic" {
   name                = "${var.parameters.virtualMachineName}-nic"
   location            = "south India"
