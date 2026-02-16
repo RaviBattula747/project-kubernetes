@@ -1,6 +1,6 @@
 resource "azurerm_resource_group" "aks-rg" {
-  name     = "example-resources"
-  location = "West Europe"
+  name     = "rg-aks-01"
+  location = "South India"
 }
 
 resource "azurerm_kubernetes_cluster" "aks" {
