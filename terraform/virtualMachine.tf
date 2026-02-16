@@ -15,16 +15,31 @@ parameters = {
 }
 }
 
-resource "azurerm_virtual_machine_extension" "kubernetesInstallation" {
-  name                 = "kubectl-extension"
+resource "azurerm_virtual_machine_extension" "install_kubectl" {
+  name                 = "install-kubectl"
   virtual_machine_id   = module.vm1.id
-  publisher            = "Microsoft.Compute"
-  type                 = "CustomScriptExtension"
-  type_handler_version = "1.10"
-
+  publisher            = "Microsoft.Azure.Extensions"
+  type                 = "CustomScript"
+  type_handler_version = "2.1"
 
   settings = jsonencode({
-    commandToExecute = "powershell -NoProfile -ExecutionPolicy Bypass -Command \"winget install curl.curl --silent --accept-source-agreements --accept-package-agreements; curl.exe -LO 'https://dl.k8s.io/release/v1.35.0/bin/windows/amd64/kubectl.exe'\""
-  })
+    commandToExecute = <<-CMD
+      bash -euxo pipefail -c '
+        # Ensure prerequisites
+        apt-get update -y
+        apt-get install -y curl ca-certificates
 
+        # Download latest stable kubectl for linux/amd64
+        cd /tmp
+        K8S_VER=$(curl -L -s https://dl.k8s.io/release/stable.txt)
+        curl -LO "https://dl.k8s.io/release/${K8S_VER}/bin/linux/amd64/kubectl"
+
+        # Install to /usr/local/bin with correct ownership and permissions
+        install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+        # Verify
+        kubectl version --client --output=yaml || true
+      '
+    CMD
+  })
 }
