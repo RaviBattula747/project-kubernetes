@@ -31,7 +31,7 @@ resource "azurerm_linux_virtual_machine" "example" {
   // admin_username      = "adminuser"
   // admin_password      = "EsterRani@0301"
     admin_ssh_key {
-    admin_username   = "adminuser"
+    username   = "adminuser"
     admin_password = "EsterRani@0301"
     disable_password_authentication = false
   }
