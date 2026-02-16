@@ -117,7 +117,7 @@ resource "azurerm_windows_virtual_machine" "main" {
   name                  = "${var.parameters.virtualMachineName}-win"
   admin_username        = "azureuser"
   admin_password        = "EsterRani@0301"
-  location              = "South Inida"
+  location              = "South India"
   resource_group_name   = var.parameters.resourceGroupName
   network_interface_ids = [azurerm_network_interface.vm-nic-win.id]
   size                  = "Standard_DS1_v2"
