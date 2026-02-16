@@ -116,7 +116,7 @@ resource "azurerm_linux_virtual_machine" "example" {
 resource "azurerm_windows_virtual_machine" "main" {
   name                  = "${var.parameters.virtualMachineName}-win"
   admin_username        = "azureuser"
-  admin_password        = EsterRani@0301
+  admin_password        = "EsterRani@0301"
   location              = "South Inida"
   resource_group_name   = var.parameters.resourceGroupName
   network_interface_ids = [azurerm_network_interface.my_terraform_nic.id]
