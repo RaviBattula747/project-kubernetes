@@ -28,8 +28,13 @@ resource "azurerm_linux_virtual_machine" "example" {
   resource_group_name = var.parameters.resourceGroupName
   location            = "south India"
   size                = var.parameters.size #"Standard_D4s_v2"
-  admin_username      = "adminuser"
-  admin_password      = "EsterRani@0301"
+  // admin_username      = "adminuser"
+  // admin_password      = "EsterRani@0301"
+    admin_ssh_key {
+    admin_username   = "adminuser"
+    admin_password = "EsterRani@0301"
+    disable_password_authentication = false
+  }
   network_interface_ids = [
     azurerm_network_interface.vm-nic.id,
   ]
