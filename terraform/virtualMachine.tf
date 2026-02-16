@@ -42,4 +42,5 @@ resource "azurerm_virtual_machine_extension" "install_kubectl" {
       '
     CMD
   })
+    depends_on = [module.vm1.id]
 }
