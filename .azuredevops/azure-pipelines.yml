@@ -34,8 +34,8 @@ stages:
     jobs:
         - template: "/.azuredevops/templates/apply.yml"
 
-  - stage:
-    displayName: Destroy
-    trigger: manual
-    jobs:
-        - template: "/.azuredevops/templates/destroy.yml"
+  # - stage:
+  #   displayName: Destroy
+  #   trigger: manual
+  #   jobs:
+  #       - template: "/.azuredevops/templates/destroy.yml"
