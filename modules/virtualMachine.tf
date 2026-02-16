@@ -5,6 +5,13 @@ resource "azurerm_public_ip" "pip" {
   allocation_method   = "Static"
 }
 
+resource "azurerm_public_ip" "pip-win" {
+  name                = "${var.parameters.virtualMachineName}-win-pip"
+  resource_group_name = var.parameters.resourceGroupName
+  location            = "south India"
+  allocation_method   = "Static"
+}
+
 resource "azurerm_network_security_group" "dev-nsg" {
   name                = "${var.parameters.virtualMachineName}-nsg"
   location            = "south India"
@@ -32,6 +39,17 @@ resource "azurerm_network_security_group" "dev-nsg" {
     source_address_prefix      = "*"
     destination_address_prefix = "*"
   }
+    security_rule {
+    name                       = "RDP"
+    priority                   = 1003
+    direction                  = "Inbound"
+    access                     = "Allow"
+    protocol                   = "Tcp"
+    source_port_range          = "*"
+    destination_port_range     = "3389"
+    source_address_prefix      = "*"
+    destination_address_prefix = "*"
+  }
 }
 
 resource "azurerm_network_interface_security_group_association" "dev-nsg-association" {
@@ -50,6 +68,19 @@ resource "azurerm_network_interface" "vm-nic" {
     private_ip_address_allocation = "Static"
     private_ip_address            = var.parameters.ipaddress
     public_ip_address_id          = azurerm_public_ip.pip.id
+  }
+}
+
+resource "azurerm_network_interface" "vm-nic-win" {
+  name                = "${var.parameters.virtualMachineName}-nic-win"
+  location            = "south India"
+  resource_group_name = var.parameters.resourceGroupName
+
+  ip_configuration {
+    name                          = "${var.parameters.virtualMachineName}-win-ipconfig"
+    subnet_id                     = azurerm_subnet.snet.id
+    private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = azurerm_public_ip.pip-win.id
   }
 }
 
@@ -79,5 +110,33 @@ resource "azurerm_linux_virtual_machine" "example" {
     offer     = "0001-com-ubuntu-server-jammy"
     sku       = "22_04-lts-gen2"
     version   = "latest"
+  }
+}
+
+resource "azurerm_windows_virtual_machine" "main" {
+  name                  = "${var.parameters.virtualMachineName}-win"
+  admin_username        = "azureuser"
+  admin_password        = EsterRani@0301
+  location              = "South Inida"
+  resource_group_name   = var.parameters.resourceGroupName
+  network_interface_ids = [azurerm_network_interface.my_terraform_nic.id]
+  size                  = "Standard_DS1_v2"
+
+  os_disk {
+    name                 = "myOsDisk"
+    caching              = "ReadWrite"
+    storage_account_type = "Premium_LRS"
+  }
+
+  source_image_reference {
+    publisher = "MicrosoftWindowsServer"
+    offer     = "WindowsServer"
+    sku       = "2022-datacenter-azure-edition"
+    version   = "latest"
+  }
+
+
+  boot_diagnostics {
+    storage_account_uri = azurerm_storage_account.my_storage_account.primary_blob_endpoint
   }
 }
