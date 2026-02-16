@@ -57,6 +57,11 @@ resource "azurerm_network_interface_security_group_association" "dev-nsg-associa
   network_security_group_id = azurerm_network_security_group.dev-nsg.id
 }
 
+resource "azurerm_network_interface_security_group_association" "dev-nsg-association-win" {
+  network_interface_id      = azurerm_network_interface.vm-nic-win.id
+  network_security_group_id = azurerm_network_security_group.dev-nsg.id
+}
+
 resource "azurerm_network_interface" "vm-nic" {
   name                = "${var.parameters.virtualMachineName}-nic"
   location            = "south India"
