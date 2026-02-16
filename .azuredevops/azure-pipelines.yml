@@ -23,7 +23,7 @@ variables:
 
 
 stages:
-  - stage:
+  - stage: initialization_of_terraform
     displayName : Plan
     trigger: manual
     jobs:
