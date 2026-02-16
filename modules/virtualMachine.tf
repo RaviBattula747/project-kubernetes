@@ -5,12 +5,12 @@ resource "azurerm_public_ip" "pip" {
   allocation_method   = "Static"
 }
 
-resource "azurerm_public_ip" "pip-win" {
-  name                = "${var.parameters.virtualMachineName}-win-pip"
-  resource_group_name = var.parameters.resourceGroupName
-  location            = "south India"
-  allocation_method   = "Static"
-}
+// resource "azurerm_public_ip" "pip-win" {
+//   name                = "${var.parameters.virtualMachineName}-win-pip"
+//   resource_group_name = var.parameters.resourceGroupName
+//   location            = "south India"
+//   allocation_method   = "Static"
+// }
 
 resource "azurerm_network_security_group" "dev-nsg" {
   name                = "${var.parameters.virtualMachineName}-nsg"
@@ -57,10 +57,10 @@ resource "azurerm_network_interface_security_group_association" "dev-nsg-associa
   network_security_group_id = azurerm_network_security_group.dev-nsg.id
 }
 
-resource "azurerm_network_interface_security_group_association" "dev-nsg-association-win" {
-  network_interface_id      = azurerm_network_interface.vm-nic-win.id
-  network_security_group_id = azurerm_network_security_group.dev-nsg.id
-}
+// resource "azurerm_network_interface_security_group_association" "dev-nsg-association-win" {
+//   network_interface_id      = azurerm_network_interface.vm-nic-win.id
+//   network_security_group_id = azurerm_network_security_group.dev-nsg.id
+// }
 
 resource "azurerm_network_interface" "vm-nic" {
   name                = "${var.parameters.virtualMachineName}-nic"
@@ -76,18 +76,18 @@ resource "azurerm_network_interface" "vm-nic" {
   }
 }
 
-resource "azurerm_network_interface" "vm-nic-win" {
-  name                = "${var.parameters.virtualMachineName}-nic-win"
-  location            = "south India"
-  resource_group_name = var.parameters.resourceGroupName
+// resource "azurerm_network_interface" "vm-nic-win" {
+//   name                = "${var.parameters.virtualMachineName}-nic-win"
+//   location            = "south India"
+//   resource_group_name = var.parameters.resourceGroupName
 
-  ip_configuration {
-    name                          = "${var.parameters.virtualMachineName}-win-ipconfig"
-    subnet_id                     = azurerm_subnet.snet.id
-    private_ip_address_allocation = "Dynamic"
-    public_ip_address_id          = azurerm_public_ip.pip-win.id
-  }
-}
+//   ip_configuration {
+//     name                          = "${var.parameters.virtualMachineName}-win-ipconfig"
+//     subnet_id                     = azurerm_subnet.snet.id
+//     private_ip_address_allocation = "Dynamic"
+//     public_ip_address_id          = azurerm_public_ip.pip-win.id
+//   }
+// }
 
 output "id" {
   value = azurerm_linux_virtual_machine.example.id
