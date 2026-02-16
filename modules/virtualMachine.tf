@@ -120,7 +120,7 @@ resource "azurerm_windows_virtual_machine" "main" {
   location              = "South India"
   resource_group_name   = var.parameters.resourceGroupName
   network_interface_ids = [azurerm_network_interface.vm-nic-win.id]
-  size                  = "Standard_DS1_v2"
+  size                  = var.parameters.size
 
   os_disk {
     name                 = "myOsDisk"
