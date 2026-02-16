@@ -17,7 +17,7 @@ parameters = {
 
 resource "azurerm_virtual_machine_extension" "install_kubectl" {
   name                 = "install-kubectl"
-  virtual_machine_id   = module.vm1.id
+  virtual_machine_id   = module.vm1.out.id
   publisher            = "Microsoft.Azure.Extensions"
   type                 = "CustomScript"
   type_handler_version = "2.1"
@@ -42,5 +42,4 @@ resource "azurerm_virtual_machine_extension" "install_kubectl" {
       '
     CMD
   })
-    depends_on = [module.vm1.out.id]
 }
