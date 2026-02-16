@@ -20,7 +20,7 @@ resource "azurerm_network_interface" "vm-nic" {
 }
 
 output "id" {
-  value = azurerm_windows_virtual_machine.example.id
+  value = azurerm_linux_virtual_machine.example.id
 }
 
 resource "azurerm_linux_virtual_machine" "example" {
