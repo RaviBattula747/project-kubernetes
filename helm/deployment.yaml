@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ravi-deployment
+  name: {{ .Release.Name }}-{{ .Chart.Name }}
   labels:
-    app: ravi
+    app: {{ .Chart.Name }}
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: ravi
+      app: {{ .Chart.Name }}
   template:
     metadata:
       labels:
-        app: ravi
+        app: {{ .Chart.Name }}
     spec:
       containers:
-        - name: ravi-container
-          image: 
+        - name: {{ .Chart.Name }}-container
+          image: esther.azurecr.io/{{ .Values.image.repository }}-{{ .Vaules.image.tag }}
           ports:
             - containerPort: 80
