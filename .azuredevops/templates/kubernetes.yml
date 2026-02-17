@@ -2,7 +2,7 @@ jobs:
     -   job: Helm
         steps:
         -   task: HelmDeploy@1
-            dispalyName: KubernetesConfigs
+            displayName: KubernetesConfigs
             inputs:
                 connectionType: 'Azure Resource Manager'
                 azureSubscription: 'devops'
