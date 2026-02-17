@@ -26,7 +26,7 @@ jobs:
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'package'
-                chartPath: './ravi/chart.yaml'
+                chartPath: './ravi/Chart.yaml'
                 chartVersion: '1'
                 chartNameForACR: 'ravi'
                 chartPathForACR: '.'
