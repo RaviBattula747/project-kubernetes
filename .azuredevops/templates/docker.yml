@@ -3,7 +3,7 @@ jobs:
         steps:
         - task: Docker@2
           displayName: Docker
-            inputs:
+          inputs:
             containerRegistry: 'container-registry'
             command: 'buildAndPush'
             Dockerfile: '**/Docker/Dockerfile'
