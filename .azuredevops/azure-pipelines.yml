@@ -9,7 +9,6 @@ trigger:
     include:
     - master
 
-
 pool:
   #vmImage: ubuntu-latest
   name: Agent-pool
@@ -39,3 +38,8 @@ stages:
     trigger: manual
     jobs:
         - template: "/.azuredevops/templates/docker.yml"
+  - stage:
+    displayName: Kubernetes
+    trigger: manual
+    jobs:
+        - template: "/.azuredevops/templates/kubernetes.yml"
