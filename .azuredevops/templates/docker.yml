@@ -1,10 +1,10 @@
 jobs:
-    job:
-    displayName: Docker
-    steps:
-    - task: Docker@2
-        inputs:
-        containerRegistry: 'container-registry'
-        command: 'buildAndPush'
-        Dockerfile: '**/Docker/Dockerfile'
-        buildContext: '**/Docker'
+    -   job: Docker
+        steps:
+        - task: Docker@2
+            displayName: Docker
+            inputs:
+            containerRegistry: 'container-registry'
+            command: 'buildAndPush'
+            Dockerfile: '**/Docker/Dockerfile'
+            buildContext: '**/Docker'
