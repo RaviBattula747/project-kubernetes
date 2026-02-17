@@ -1,9 +1,8 @@
 jobs:
-    job:
-    -   name: Helm
-        dispalyName: KubernetesConfigs
+    job: Helm
         steps:
          - task: HelmDeploy@1
+            dispalyName: KubernetesConfigs
           inputs:
             connectionType: 'Azure Resource Manager'
             azureSubscription: 'devops'
