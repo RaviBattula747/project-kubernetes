@@ -2,7 +2,7 @@ images:
     repository: ester
     tag: 144
     
-services:
+service:
     type: LoadBalancer
     port: 80
 # # Default values for ravi.
