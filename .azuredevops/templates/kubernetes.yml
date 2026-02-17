@@ -1,10 +1,6 @@
 jobs:
     -   job: Helm
         steps:
-        
-        -   task: HelmInstaller@1
-            inputs:
-                helmVersionToInstall: 'latest'
         -   task: HelmDeploy@1
             displayName: KubernetesConfigs
             inputs:
