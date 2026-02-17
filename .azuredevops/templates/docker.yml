@@ -4,7 +4,7 @@ jobs:
         - task: Docker@2
           displayName: Docker
           inputs:
-            containerRegistry: 'container-registry'
+            containerRegistry: 'container-reg'
             command: 'buildAndPush'
             Dockerfile: './Docker/Dockerfile'
             buildContext: 'Docker'
