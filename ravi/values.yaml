@@ -1,6 +1,6 @@
 images:
     repository: ester
-    tag: 144
+    tag: 124
     
 service:
     type: LoadBalancer
