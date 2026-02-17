@@ -11,8 +11,9 @@ trigger:
 
 
 pool:
-  name: Ravi-VM
-
+  #vmImage: ubuntu-latest
+  name: Agent-pool
+  
 variables:
   serviceConnection: devops
   storageRG:  rg-dev-stg-state-01
@@ -24,7 +25,8 @@ variables:
 
 stages:
   - stage: initialization_of_Terraform
-    displayName : Initialization
+    displayName : Plan
+    trigger: manual
     jobs:
         - template: "/.azuredevops/templates/plan.yml"
   - stage:
@@ -32,3 +34,8 @@ stages:
     trigger: manual
     jobs:
         - template: "/.azuredevops/templates/apply.yml"
+  - stage:
+    displayName: Docker
+    trigger: manual
+    jobs:
+        - template: "/.azuredevops/templates/docker.yml"
