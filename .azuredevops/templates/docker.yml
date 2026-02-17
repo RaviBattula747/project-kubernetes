@@ -1,0 +1,11 @@
+jobs:
+    -   job: Docker
+        steps:
+        - task: Docker@2
+          displayName: Docker
+          inputs:
+            containerRegistry: 'container-reg'
+            command: 'buildAndPush'
+            Dockerfile: './Docker/Dockerfile'
+            buildContext: 'Docker'
+            repository: 'ester'

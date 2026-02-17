@@ -1,5 +1,5 @@
 jobs:
-    - job: installer
+    - job: plan
       steps:
         - task: TerraformInstaller@1
           displayName: installer
