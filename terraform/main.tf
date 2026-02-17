@@ -30,6 +30,10 @@ resource "azurerm_resource_group" "devRg"{
 //  minikube start
 //  kubectl get pods
 
+// curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+// sudo mv /usr/local/bin/helm /usr/bin/helm
+// helm version
+
 // apiVersion: apps/v1
 // kind: Deployment
 // metadata:
