@@ -29,3 +29,25 @@ resource "azurerm_resource_group" "devRg"{
 //  minikube config set driver docker
 //  minikube start
 //  kubectl get pods
+
+// apiVersion: apps/v1
+// kind: Deployment
+// metadata:
+//  name: nginx-deployment
+//  labels:
+//    app: my-app
+// spec:
+//  replicas: 3
+//  selector:
+//    matchLabels:
+//      app: my-app
+//  template:
+//    metadata:
+//      labels:
+//        app: my-app
+//    spec:
+//      containers:
+//      - name: esther-container
+//        image: esther.azurecr.io/ester:124
+//        ports:
+//        - containerPort: 80
