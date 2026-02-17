@@ -11,8 +11,9 @@ trigger:
 
 
 pool:
-  vmImage: ubuntu-latest
-
+  #vmImage: ubuntu-latest
+  name: Agent-pool
+  
 variables:
   serviceConnection: devops
   storageRG:  rg-dev-stg-state-01
