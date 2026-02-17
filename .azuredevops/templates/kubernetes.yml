@@ -4,7 +4,7 @@ jobs:
         
         -   task: HelmInstaller@1
             inputs:
-                helmVersionToInstall: 'latest"
+                helmVersionToInstall: 'latest'
         -   task: HelmDeploy@1
             displayName: KubernetesConfigs
             inputs:
