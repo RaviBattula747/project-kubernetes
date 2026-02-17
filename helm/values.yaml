@@ -1,3 +1,4 @@
 images:
-    repository: esther.azurecr.io/ester:144
+    repository: ester
+    tag: 144
     
