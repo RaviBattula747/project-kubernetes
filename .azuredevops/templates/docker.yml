@@ -8,3 +8,4 @@ jobs:
             command: 'buildAndPush'
             Dockerfile: './Docker/Dockerfile'
             buildContext: 'Docker'
+            repository: 'ester'
