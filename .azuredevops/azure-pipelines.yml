@@ -39,14 +39,3 @@ stages:
     trigger: manual
     jobs:
         - template: "/.azuredevops/templates/docker.yml"
-# - task: Docker@2
-#   inputs:
-#     containerRegistry: 'container-registry'
-#     repository: 'ester'
-#     command: 'buildAndPush'
-#     Dockerfile: '**/Dockerfile'
-  # - stage:
-  #   displayName: Destroy
-  #   trigger: manual
-  #   jobs:
-  #       - template: "/.azuredevops/templates/destroy.yml"
