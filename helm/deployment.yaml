@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ravi-deployment
+  labels:
+    app: ravi
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ravi
+  template:
+    metadata:
+      labels:
+        app: ravi
+    spec:
+      containers:
+        - name: ravi-container
+          image: 
+          ports:
+            - containerPort: 80
