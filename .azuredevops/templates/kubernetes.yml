@@ -12,9 +12,21 @@ jobs:
                 namespace: 'default'
                 command: 'create'
                 chartName: 'ravi'
-        -   task: PublishPipelineArtifact@1
-            displayName: publish
+        # -   task: PublishPipelineArtifact@1
+        #     displayName: publish
+        #     inputs:
+        #         targetPath: 'ravi'
+        #         artifact: 'helm-chart'
+        #         publishLocation: 'pipeline'
+
+        -   task: HelmDeploy@1
+            displayName: Helm
             inputs:
-                targetPath: 'ravi'
-                artifact: 'helm-chart'
-                publishLocation: 'pipeline'
+                azureSubscriptionForACR: 'devops'
+                azureResourceGroupForACR: 'rg-dev-prj-01'
+                azureContainerRegistry: 'esther.azurecr.io'
+                command: 'package'
+                chartPath: './ravi/chart.yaml'
+                chartVersion: '1'
+                chartNameForACR: 'ravi'
+                chartPathForACR: '.'
