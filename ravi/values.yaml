@@ -8,6 +8,7 @@ image:
 service:
   type: LoadBalancer
   port: 80
+  label: app
 # # Default values for ravi.
 # # This is a YAML-formatted file.
 # # Declare variables to be passed into your templates.
