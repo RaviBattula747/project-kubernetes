@@ -1,10 +1,10 @@
 # image:
 #     repository: ester
-#     tag: 124
+#     tag: "124"
     
 image:
   repository: ester
-  tag: 124
+  tag: "124"
 service:
   type: LoadBalancer
   port: 80
