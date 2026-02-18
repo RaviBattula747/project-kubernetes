@@ -2,7 +2,19 @@ jobs:
     -   job: Helm
         steps:
         -   task: HelmDeploy@1
-            displayName: KubernetesConfigs
+            displayName: login
+            inputs:
+                connectionType: 'Azure Resource Manager'
+                azureSubscription: 'devops'
+                azureResourceGroup: 'rg-aks-01'
+                kubernetesCluster: 'ravi-aks1'
+                namespace: 'default'
+                azureSubscriptionForACR: 'devops'
+                azureResourceGroupForACR: 'rg-dev-prj-01'
+                azureContainerRegistry: 'esther.azurecr.io'
+                command: 'login'
+        -   task: HelmDeploy@1
+            displayName: createHelm
             inputs:
                 connectionType: 'Azure Resource Manager'
                 azureSubscription: 'devops'
