@@ -12,4 +12,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    {{ .Values.service.label : {{ .Chart.Name }} | nindent 4 }}
+    {{- include "ravi.selectorLabels" . | nindent 4 }}
