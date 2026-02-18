@@ -38,8 +38,10 @@ helm.sh/chart: {{ include "ravi.chart" . }}
 {{ include "ravi.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+app: {{ .Release.Name }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
+app: {{ .Release.Name }}
 {{- end }}
 
 {{/*
