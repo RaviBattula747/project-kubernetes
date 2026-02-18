@@ -3,7 +3,7 @@
 #     tag: "124"
     
 image:
-  repository: ester
+  repository: esther.azurecr.io/ester
   tag: "124"
 service:
   type: LoadBalancer
