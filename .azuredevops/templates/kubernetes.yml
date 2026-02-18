@@ -34,7 +34,7 @@ jobs:
                 chartPath: '/ravi'
                 remoteRepo: 'esther.azurecr.io/ester'
                 chartNameForACR: 'ravi'
-                chartPathForACR: 'ravi'
+                chartPathForACR: 'ravi-1.0.0.tgz'
 
         -   task: HelmDeploy@1
             displayName: Helmdeploy
