@@ -72,4 +72,4 @@ jobs:
                 chartName: 'oci://esther.azurecr.io/ester/ravi'
                 chartVersion: '1.9.8'
                 releaseName: 'ravi'
-                valueFile: './ravi/values.yaml'
+                valueFile: './ravi'
