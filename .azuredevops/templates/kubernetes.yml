@@ -55,7 +55,7 @@ jobs:
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'push'
-                chartPath: 'ravi-1.0.0.tgz'
+                chartPath: '../a/ravi-1.0.0.tgz'
                 remoteRepo: 'oci://esther.azurecr.io/ester'
                 chartNameForACR: 'ravi'
                 chartPathForACR: 'ravi-1.0.0.tgz'
