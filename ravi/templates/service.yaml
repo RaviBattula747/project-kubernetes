@@ -3,8 +3,7 @@ kind: Service
 metadata:
   name: {{ include "ravi.fullname" . }}
   labels:
-    # {{- include "ravi.labels" . | nindent 4 }}
-    {{ .Chart.Name | nindent 4  }}
+    {{- include "ravi.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   ports:
@@ -13,5 +12,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    #{{- include "ravi.selectorLabels" . | nindent 4 }}
-    {{ .Chart.Name | nindent 4  }}
+    {{- include "ravi.selectorLabels" . | nindent 4 }}
