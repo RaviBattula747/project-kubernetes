@@ -5,11 +5,11 @@ jobs:
             displayName: login
             inputs:
                 connectionType: 'Azure Resource Manager'
-                azureSubscription: 'devops'
+                azureSubscription: 'devops1'
                 azureResourceGroup: 'rg-aks-01'
                 kubernetesCluster: 'ravi-aks1'
                 namespace: 'default'
-                azureSubscriptionForACR: 'devops'
+                azureSubscriptionForACR: 'devops1'
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'login'
@@ -17,7 +17,7 @@ jobs:
         #     displayName: createHelm
         #     inputs:
         #         connectionType: 'Azure Resource Manager'
-        #         azureSubscription: 'devops'
+        #         azureSubscription: 'devops1'
         #         azureResourceGroup: 'rg-aks-01'
         #         kubernetesCluster: 'ravi-aks1'
         #         useClusterAdmin: true
@@ -33,7 +33,7 @@ jobs:
         -   task: HelmDeploy@1
             displayName: HelmPackage
             inputs:
-                azureSubscriptionForACR: 'devops'
+                azureSubscriptionForACR: 'devops1'
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'package'
@@ -47,11 +47,11 @@ jobs:
             displayName: HelmPush
             inputs:
                 connectionType: 'Azure Resource Manager'
-                azureSubscription: 'devops'
+                azureSubscription: 'devops1'
                 azureResourceGroup: 'rg-aks-01'
                 kubernetesCluster: 'ravi-aks1'
                 namespace: 'default'
-                azureSubscriptionForACR: 'devops'
+                azureSubscriptionForACR: 'devops1'
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'push'
