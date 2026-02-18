@@ -18,9 +18,26 @@ jobs:
         #         targetPath: 'ravi'
         #         artifact: 'helm-chart'
         #         publishLocation: 'pipeline'
+        
+        -   task: HelmDeploy@1
+            displayName: HelmPush
+            inputs:
+                connectionType: 'Azure Resource Manager'
+                azureSubscription: 'devops'
+                azureResourceGroup: 'rg-aks-01'
+                kubernetesCluster: 'ravi-aks1'
+                namespace: 'default'
+                azureSubscriptionForACR: 'devops'
+                azureResourceGroupForACR: 'rg-dev-prj-01'
+                azureContainerRegistry: 'esther.azurecr.io'
+                command: 'push'
+                chartPath: '/ravi'
+                remoteRepo: 'esther.azurecr.io/ester'
+                chartNameForACR: 'ravi'
+                chartPathForACR: 'ravi'
 
         -   task: HelmDeploy@1
-            displayName: Helm
+            displayName: Helmdeploy
             inputs:
                 azureSubscriptionForACR: 'devops'
                 azureResourceGroupForACR: 'rg-dev-prj-01'
