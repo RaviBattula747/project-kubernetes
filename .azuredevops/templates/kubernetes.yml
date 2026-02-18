@@ -68,7 +68,7 @@ jobs:
                 kubernetesCluster: 'ravi-aks1'
                 namespace: 'default'
                 command: 'upgrade'
-                chartType: 'Name'
+                chartType: 'Registry'
                 chartName: 'oci://esther.azurecr.io/ester/ravi'
                 chartVersion: '1.9.8'
                 releaseName: 'ravi'
