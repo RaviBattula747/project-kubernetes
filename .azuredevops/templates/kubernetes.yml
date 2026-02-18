@@ -72,4 +72,4 @@ jobs:
                 chartName: 'ravi'
                 chartVersion: '1.9.8'
                 releaseName: 'first'
-                valueFile: '/ravi/1/s/values.yaml'
+                valueFile: '/ravi/values.yaml'
