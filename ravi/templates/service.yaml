@@ -7,8 +7,8 @@ metadata:
 spec:
   type: {{ .Values.service.type }}
   ports:
-    - port: {{ .Values.service.port }}
-      targetPort: 30301
+    - port: 8000
+      targetPort: {{ .Values.service.port }}
       protocol: TCP
   selector:
     {{- include "ravi.selectorLabels" . | nindent 4 }}
