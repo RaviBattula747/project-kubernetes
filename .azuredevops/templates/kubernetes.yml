@@ -69,7 +69,7 @@ jobs:
                 namespace: 'default'
                 command: 'upgrade'
                 chartType: 'FilePath'
-                chartName: 'ravi'
+                chartPath: 'ravi'
                 chartVersion: '1.9.8'
                 releaseName: 'ravi'
                 valueFile: 'ravi/values.yaml'
