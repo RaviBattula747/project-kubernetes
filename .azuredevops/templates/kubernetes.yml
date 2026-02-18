@@ -59,3 +59,17 @@ jobs:
                 remoteRepo: 'oci://esther.azurecr.io/ester'
                 chartNameForACR: 'ravi'
                 chartPathForACR: 'ravi-1.0.0.tgz'
+        -   task: HelmDeploy@1
+            displayName: helmDeploy
+            inputs:
+                connectionType: 'Azure Resource Manager'
+                azureSubscription: 'devops1'
+                azureResourceGroup: 'rg-aks-01'
+                kubernetesCluster: 'ravi-aks1'
+                namespace: 'default'
+                command: 'upgrade'
+                chartType: 'Name'
+                chartName: 'ravi'
+                chartVersion: '1.9.8'
+                releaseName: 'first'
+                valueFile: '/ravi/1/s/values.yaml'
