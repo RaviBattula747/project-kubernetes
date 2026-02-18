@@ -19,6 +19,7 @@ jobs:
         #         artifact: 'helm-chart'
         #         publishLocation: 'pipeline'
         
+# az acr update -n esther --admin-enabled true
         -   task: HelmDeploy@1
             displayName: HelmPush
             inputs:
