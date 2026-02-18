@@ -34,6 +34,10 @@ resource "azurerm_resource_group" "devRg"{
 // sudo mv /usr/local/bin/helm /usr/bin/helm
 // helm version
 
+// when the authorization occurs during helm push do -
+// az login --tenant "76a2ae5a-9f00-4f6b-95ed-5d33d77c4d61" --scope "https://management.core.windows.net//.default"
+// in the agent, if the credentials have MFA enabled pipeline cannot control that, do manually.
+
 // apiVersion: apps/v1
 // kind: Deployment
 // metadata:
