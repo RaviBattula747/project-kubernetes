@@ -10,5 +10,6 @@ spec:
     - port: 8000
       targetPort: {{ .Values.service.port }}
       protocol: TCP
+      name: http
   selector:
     {{- include "ravi.selectorLabels" . | nindent 4 }}
