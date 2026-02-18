@@ -30,6 +30,17 @@ jobs:
         #         targetPath: 'ravi'
         #         artifact: 'helm-chart'
         #         publishLocation: 'pipeline'
+        -   task: HelmDeploy@1
+            displayName: HelmPackage
+            inputs:
+                azureSubscriptionForACR: 'devops'
+                azureResourceGroupForACR: 'rg-dev-prj-01'
+                azureContainerRegistry: 'esther.azurecr.io'
+                command: 'package'
+                chartPath: '/ravi'
+                chartVersion: '1.9.8'
+                chartNameForACR: 'ravi'
+                chartPathForACR: 'ravi-1.9.8.tgz'
         
 # az acr update -n esther --admin-enabled true
         -   task: HelmDeploy@1
