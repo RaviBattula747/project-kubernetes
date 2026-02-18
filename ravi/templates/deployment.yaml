@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: {{ .Chart.Name }}-container
-          image: esther.azurecr.io/{{ .Values.image.repository }}-{{ .Vaules.image.tag }}
+          image: esther.azurecr.io/{{ .Values.image.repository }}-{{ .Values.image.tag }}
           ports:
             - containerPort: 80
 
