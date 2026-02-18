@@ -1,10 +1,13 @@
-image: |
-    repository: ester
-    tag: 124
+# image:
+#     repository: ester
+#     tag: 124
     
+image:
+  repository: ester
+  tag: 124
 service:
-    type: LoadBalancer
-    port: 80
+  type: LoadBalancer
+   port: 80
 # # Default values for ravi.
 # # This is a YAML-formatted file.
 # # Declare variables to be passed into your templates.
