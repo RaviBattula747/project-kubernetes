@@ -50,7 +50,6 @@ Selector labels
 {{- define "ravi.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "ravi.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
-app: {{ .Release.Name }}
 {{- end }}
 
 {{/*
