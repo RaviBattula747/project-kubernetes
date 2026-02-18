@@ -55,19 +55,7 @@ jobs:
                 azureResourceGroupForACR: 'rg-dev-prj-01'
                 azureContainerRegistry: 'esther.azurecr.io'
                 command: 'push'
-                chartPath: '/ravi/1/a'
+                chartPath: '/ravi'
                 remoteRepo: 'oci://esther.azurecr.io/ester'
                 chartNameForACR: 'ravi'
                 chartPathForACR: 'ravi-1.0.0.tgz'
-
-        -   task: HelmDeploy@1
-            displayName: Helmdeploy
-            inputs:
-                azureSubscriptionForACR: 'devops'
-                azureResourceGroupForACR: 'rg-dev-prj-01'
-                azureContainerRegistry: 'esther.azurecr.io'
-                command: 'package'
-                chartPath: './ravi'
-                chartVersion: '1'
-                chartNameForACR: 'ravi'
-                chartPathForACR: '.'
